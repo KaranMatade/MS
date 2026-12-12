@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { ArrowUp, Copy, RotateCcw, Share2 } from "lucide-react";
 import { WEDDING_CONFIG as wedding } from "../data/weddingConfig";
 import { buildGuestInviteUrl, buildWhatsAppHref, copyTextSafely } from "../utils/helpers";
-import { Flourish } from "./Stationery";
+import { Flourish, Reveal } from "./Stationery";
 
 export default function FinalScene({ onReplayIntro, onToast }) {
   const [name, setName] = useState("");
@@ -22,7 +22,7 @@ export default function FinalScene({ onReplayIntro, onToast }) {
   }
 
   return (
-    <footer>
+    <Reveal id="closing" as="footer">
       <Flourish />
       <p>With love and gratitude</p>
       <h2>{wedding.groomName.split(" ")[0]} &amp; {wedding.brideName.split(" ")[0]}</h2>
@@ -46,6 +46,6 @@ export default function FinalScene({ onReplayIntro, onToast }) {
           </a>
         </div>
       </details>
-    </footer>
+    </Reveal>
   );
 }

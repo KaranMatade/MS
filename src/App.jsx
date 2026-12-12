@@ -8,6 +8,7 @@ import DuaSection from "./components/DuaSection";
 import RsvpSection from "./components/RsvpSection";
 import FinalScene from "./components/FinalScene";
 import { Flourish, Reveal } from "./components/Stationery";
+import WeddingBands from "./components/WeddingBands";
 import { ambientAudio } from "./utils/audio";
 import { getSanitizedGuestName } from "./utils/helpers";
 
@@ -75,8 +76,8 @@ export default function App() {
               {sound ? <Volume2 size={17} /> : <VolumeX size={17} />}
             </button>
           )}
-          <Reveal id="invitation">
-            <Flourish />
+          <Reveal id="invitation" key={"intro" + edition}>
+            <WeddingBands opened={opened} />
             {guestName && <h2>Dear {guestName},</h2>}
             <p className="letter">
               With the blessings of Allah and our families, we invite you to join us

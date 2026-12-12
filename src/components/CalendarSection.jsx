@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CalendarPlus, Download } from "lucide-react";
 import confetti from "canvas-confetti";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { DEC_2026, WEDDING_CONFIG as wedding } from "../data/weddingConfig";
 import { buildGoogleCalendarUrl, downloadIcsFile } from "../utils/helpers";
 import { Reveal } from "./Stationery";
@@ -72,7 +73,8 @@ function ScratchHeart({ revealed, onReveal }) {
   return (
     <div className={"heart" + (revealed ? " revealed" : "")}>
       <svg viewBox="0 0 300 270" aria-hidden="true">
-        <path d={heart} fill="#fffdf7" stroke="#ae945d" />
+        <path d={heart} fill="#fffdf7" stroke="#ae945d" strokeWidth="1.5" />
+        <path className="heart-trace" d={heart} fill="none" pathLength="1" stroke="#c7a150" />
       </svg>
       <time dateTime={wedding.eventDateISO.slice(0, 10)} aria-hidden={!revealed}>
         <span>Sunday</span>
@@ -81,6 +83,20 @@ function ScratchHeart({ revealed, onReveal }) {
       </time>
       <canvas id="scratch-heart" width="600" height="540" aria-hidden="true" ref={canvas}
         onPointerDown={scratch} onPointerMove={scratch} />
+      {!revealed && <svg className="heart-glitter" viewBox="0 0 300 270" aria-hidden="true">
+        <defs>
+          <linearGradient id="foil-glint" gradientTransform="rotate(20 .5 .5)">
+            <stop offset=".22" stopColor="#ffefc9" stopOpacity="0" />
+            <stop offset=".45" stopColor="#fff9e9" stopOpacity=".54" />
+            <stop offset=".56" stopColor="#fff9e9" stopOpacity=".8" />
+            <stop offset=".72" stopColor="#ffefc9" stopOpacity="0" />
+          </linearGradient>
+          <clipPath id="foil-mask"><path d={heart} /></clipPath>
+        </defs>
+        <g clipPath="url(#foil-mask)">
+          <rect width="300" height="270" fill="url(#foil-glint)" />
+        </g>
+      </svg>}
     </div>
   );
 }
@@ -107,6 +123,40 @@ function Calendar() {
 }
 
 const target = Date.parse(wedding.eventDateISO);
+
+function FlipNumber({ value }) {
+  const current = String(value).padStart(2, "0");
+  const previous = useRef(current);
+  const old = previous.current;
+  useLayoutEffect(() => { previous.current = current; }, [current]);
+  return (
+    <strong className="flip" key={current}>
+      <span className="sr-only">{current}</span>
+      <span className="upper" aria-hidden="true">{current}</span>
+      <span className="lower" aria-hidden="true">{old}</span>
+      <span className="upper falling" aria-hidden="true">{old}</span>
+      <span className="lower landing" aria-hidden="true">{current}</span>
+    </strong>
+  );
+}
+
+function Photo() {
+  const ref = useRef(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
+  const rotateX = useTransform(scrollYProgress, [0, .5, 1], [9, 0, -6]);
+  return (
+    <Reveal id="wedding-roses">
+      <motion.div ref={ref} className="wedding-photo" style={reduced ? {} : { rotateX, transformPerspective: 1000 }}>
+        <motion.img src="./assets/rose-rings.webp" loading="lazy" width="1536" height="1024"
+          style={reduced ? {} : { scale: 1.12, y }}
+          alt="Gold wedding bands and a bouquet of ivory and blush roses in candlelight" />
+      </motion.div>
+    </Reveal>
+  );
+}
+
 function Countdown() {
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
@@ -120,7 +170,7 @@ function Countdown() {
     <Reveal id="countdown" title={seconds ? "Counting Down to Forever" : "Our Nikah"}>
       {seconds ? <div role="timer">
         {["Days", "Hours", "Minutes", "Seconds"].map((label, i) =>
-          <div key={label}><strong key={values[i]}>{String(values[i]).padStart(2, "0")}</strong>{label}</div>)}
+          <div key={label}><FlipNumber value={values[i]} />{label}</div>)}
       </div> : <p>{now < target + 86400000 ? "Today is our wedding day!" : wedding.dateLabel}</p>}
     </Reveal>
   );
@@ -135,9 +185,10 @@ export default function CalendarSection() {
     setRevealed(true);
     const bounds = dateArea.current.getBoundingClientRect();
     confetti({
-      particleCount: 115, spread: 135, startVelocity: 32, ticks: 190,
+      particleCount: 135, spread: 145, startVelocity: 32, ticks: 190,
       origin: { x: 0.5, y: (bounds.y + bounds.height / 2) / innerHeight },
-      colors: ["#506a4a", "#ccb06c", "#e0cfc2", "#859775"],
+      colors: ["#506a4a", "#dfbf75", "#e0cfc2", "#859775", "#f4d393"],
+      shapes: ["circle", "square", "star"],
       disableForReducedMotion: true
     });
   }
@@ -154,10 +205,7 @@ export default function CalendarSection() {
         </button>
         {calendar && <Calendar />}
       </Reveal>
-      <Reveal id="wedding-roses">
-        <img src="./assets/rose-rings.webp" loading="lazy" width="1536" height="1024"
-          alt="Gold wedding bands and a bouquet of ivory and blush roses in candlelight" />
-      </Reveal>
+      <Photo />
       <Countdown />
     </>
   );

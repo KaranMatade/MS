@@ -30,6 +30,7 @@
 
 *, *::after, *::before { box-sizing: border-box; }
 html, body { margin: 0; background: #faf6ec; }
+html { position: relative; }
 html.opening-locked, html.opening-locked body { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   html:not(.opening-locked) { scroll-behavior: smooth; }
@@ -46,7 +47,7 @@ html.opening-locked, html.opening-locked body { overflow: hidden; }
   position: relative;
   overflow: clip;
   color: #303729;
-  background: linear-gradient(90deg,#d3bb8917,transparent 19% 81%,#d3bb8917), var(--cream);
+  background: linear-gradient(90deg,#d3bb892a,transparent 22% 78%,#d3bb892a), var(--cream);
   text-align: center;
   font: 500 clamp(19px, 3.5vw, 22px)/1.45 var(--serif);
   overflow-wrap: anywhere;
@@ -77,18 +78,71 @@ html.opening-locked, html.opening-locked body { overflow: hidden; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 9px;
   margin: 15px auto 26px;
   color: var(--pine);
 }
-.keepsake .flourish::before, .keepsake .flourish::after {
-  content: "";
-  height: 1px;
-  width: 54px;
-  background: linear-gradient(to right, transparent, #ac8c52ac);
+.keepsake .flourish svg:not(:nth-child(2)) {
+  color: var(--gold);
+  width: 78px;
+  transform-origin: right;
 }
-.keepsake .flourish::after { transform: rotate(180deg); }
-.keepsake #invitation { max-width: 478px; }
+.keepsake .flourish svg:last-child { scale: -1 1; transform-origin: center; }
+.keepsake #invitation { max-width: 478px; padding-top: clamp(28px,5vw,52px); }
+.keepsake .wedding-bands {
+  width: min(92vw, 400px);
+  aspect-ratio: 1.6;
+  position: relative;
+  left: 50%;
+  translate: -50% 0;
+  margin-bottom: 26px;
+  background: radial-gradient(ellipse closest-side, #ffecc2a8, transparent);
+}
+.keepsake .wedding-bands::before {
+  content: "";
+  position: absolute;
+  inset: 89% 16% -2%;
+  background: radial-gradient(ellipse closest-side, #76562648, transparent);
+  filter: blur(4px);
+}
+.keepsake .wedding-bands :is(canvas,img) {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.keepsake .wedding-bands canvas:not([hidden]) + img { display: none; }
+.keepsake .wedding-bands i {
+  position: absolute;
+  left: 64%;
+  top: 21%;
+  background: radial-gradient(circle, white, #ffe4a2a6 22%, transparent 65%);
+  width: 38px;
+  height: 38px;
+  translate: -50% -50%;
+  opacity: 0;
+}
+.keepsake .wedding-bands i::before, .keepsake .wedding-bands i::after {
+  content: "";
+  position: absolute;
+  inset: 46% 0;
+  background: white;
+  clip-path: polygon(0% 50%, 50% 0, 100% 50%, 50% 100%);
+}
+.keepsake .wedding-bands i::after { rotate: 90deg; }
+.keepsake .crest {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  color: #765926;
+  border: 1px solid #b79d6577;
+  border-radius: 50%;
+  background: linear-gradient(144deg, #fffdf8, #f4e3b9);
+  box-shadow: inset 0 0 0 4px #fbf7ed, inset 0 0 0 5px #ba95555e,
+    0 2px 0 #ceb780, 0 5px 12px #95774e27;
+  margin: 0 auto 19px;
+}
 .keepsake #invitation .flourish:last-child { margin: 25px auto 0; }
 .keepsake .letter { font-size: 1.13em; line-height: 1.55; }
 .keepsake a { color: var(--pine); text-decoration-color: var(--gold); text-underline-offset: 4px; }
@@ -123,12 +177,13 @@ html.opening-locked, html.opening-locked body { overflow: hidden; }
   transition: background-color .3s, transform .3s;
 }
 .keepsake .action {
-  background: var(--pine);
+  background: linear-gradient(160deg,#475d42, var(--pine) 55%,#253423);
   color: #fffbef;
   padding-inline: 22px;
-  box-shadow: 0 5px 12px #42452517;
+  box-shadow: inset 0 1px 0 #899b77, 0 2px 0 #b5975b, 0 5px 12px #42452524;
 }
 .keepsake .action:hover { color: white; background: #4e603f; transform: translateY(-2px); }
+.keepsake .action:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--gold); }
 .keepsake .quiet:hover { background: #73805c17; color: var(--pine); }
 .keepsake #audio-toggle {
   position: fixed;
@@ -144,6 +199,27 @@ html.opening-locked, html.opening-locked body { overflow: hidden; }
   color: var(--pine);
   background: #fffaf0e8;
   box-shadow: 0 3px 12px #36342114;
+}
+@media (max-width: 720px) {
+  .keepsake #audio-toggle {
+    right: 0;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    justify-items: end;
+  }
+  .keepsake #audio-toggle svg {
+    box-sizing: content-box;
+    width: 15px;
+    height: 15px;
+    padding: 9px 3px 9px 5px;
+    border: 1px solid #99804c4a;
+    border-radius: 18px 0 0 18px;
+    background: #fffaf0e8;
+    box-shadow: 0 3px 10px #36342114;
+  }
 }
 
 /* Scratch foil and calendar */
@@ -175,10 +251,17 @@ html.opening-locked, html.opening-locked body { overflow: hidden; }
   touch-action: none;
   cursor: crosshair;
   transition: opacity .65s;
-  filter: drop-shadow(0 5px 8px #4c4d3621);
+  filter: drop-shadow(0 2px 0 #b29559) drop-shadow(0 8px 8px #4c4d3633);
+}
+.keepsake .heart-glitter { pointer-events: none; }
+.keepsake .heart-glitter rect { transform: translateX(-110%); }
+.keepsake .heart-trace {
+  transform-origin: center;
+  transform: scale(.945);
+  stroke-dasharray: 1;
 }
 .keepsake .revealed #scratch-heart { opacity: 0; pointer-events: none; }
-.keepsake .revealed time { animation: date-in .85s ease both; }
+.keepsake .revealed time { animation: date-in .88s ease both; }
 .keepsake :is(#reveal-date, #save-date) {
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -188,8 +271,11 @@ html.opening-locked, html.opening-locked body { overflow: hidden; }
   margin: 25px auto 0;
   width: min(100%, 390px);
   padding: 22px 8px;
-  border-block: 1px solid #ac8c5260;
-  animation: date-in .45s ease both;
+  border: 1px solid #ac8c5260;
+  background: linear-gradient(166deg, #f3e9ce, #fffdf7 25%, #f9f4e7);
+  box-shadow: 0 10px 25px #86694720, 0 3px #fbf7ed, 0 4px #bba67e;
+  transform-origin: center top;
+  animation: fold-open .72s cubic-bezier(.18,.67,.23,1) both;
 }
 .keepsake .days {
   display: grid;
@@ -211,13 +297,26 @@ html.opening-locked, html.opening-locked body { overflow: hidden; }
   color: var(--cream);
   border-radius: 100%;
 }
-.keepsake #wedding-roses { width: min(100% - 30px, 720px); }
+.keepsake #wedding-roses { width: min(100% - 38px, 720px); }
+.keepsake .wedding-photo {
+  overflow: hidden;
+  position: relative;
+  border: 7px solid #fffef7;
+  border-radius: 4px;
+  outline: 1px solid #c0a36799;
+  box-shadow: 0 20px 30px -9px #67533136;
+}
+.keepsake .wedding-photo::after {
+  position: absolute;
+  content: "";
+  inset: 7px;
+  border: 1px solid #fffae2ab;
+  background: linear-gradient(116deg, transparent 40%, #fff7e048 50%, transparent 60%) 100% 0 / 320% 100%;
+}
 .keepsake #wedding-roses img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 5px;
-  box-shadow: 0 5px 30px #67533115;
 }
 .keepsake #countdown h2 { font-size: clamp(29px, 8.4vw, 51px); }
 .keepsake [role=timer] {
@@ -228,15 +327,43 @@ html.opening-locked, html.opening-locked body { overflow: hidden; }
   gap: 3%;
   font: 500 11px var(--sans);
 }
-.keepsake [role=timer] strong {
+.keepsake .flip {
+  position: relative;
+  perspective: 350px;
   display: block;
-  background: #80886712;
-  margin-bottom: 8px;
-  border-radius: 6px;
-  font: 600 clamp(26px, 7vw, 36px)/1.85 var(--serif);
+  margin-bottom: 12px;
+  border-radius: 7px;
+  color: #fff6d8;
+  font: 600 clamp(28px, 7vw, 37px)/1 var(--serif);
+  height: 1.96em;
   font-variant-numeric: lining-nums tabular-nums;
-  animation: date-in .34s ease both;
+  box-shadow: 0 2px #253322, 0 4px #ac925a, 0 7px 9px #79694424;
 }
+.keepsake .flip .upper, .keepsake .flip .lower {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  background: linear-gradient(165deg,#54684c,#33462f);
+  backface-visibility: hidden;
+}
+.keepsake .flip .upper {
+  top: 0;
+  line-height: 1.96em;
+  border-radius: 7px 7px 0 0;
+  border-bottom: 1px solid #0c14092a;
+  transform-origin: bottom;
+}
+.keepsake .flip .lower {
+  bottom: 0;
+  background: linear-gradient(160deg,#415738,#2d3c2b);
+  line-height: 0;
+  border-radius: 0 0 7px 7px;
+  transform-origin: top;
+}
+.keepsake .flip .falling { animation: fall .21s ease-in both; }
+.keepsake .flip .landing { animation: land .25s .21s ease-out both; }
 
 /* Timeline and venue */
 .keepsake #events ol {
@@ -249,9 +376,18 @@ html.opening-locked, html.opening-locked body { overflow: hidden; }
 .keepsake #events li {
   position: relative;
   padding: 0 0 32px 26px;
-  border-left: 1px solid #ac8c5288;
 }
-.keepsake #events li:last-child { border-color: transparent; padding-bottom: 0; }
+.keepsake #events li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: -.5px;
+  top: calc(.46em + 12px);
+  bottom: -.46em;
+  width: 1px;
+  background: var(--gold);
+  transform-origin: top;
+}
+.keepsake #events li:last-child { padding-bottom: 0; }
 .keepsake #events li::before {
   content: "";
   position: absolute;
@@ -274,6 +410,17 @@ html.opening-locked, html.opening-locked body { overflow: hidden; }
   text-underline-offset: 4px;
 }
 .keepsake iframe { width: 100%; height: 280px; border: none; margin-top: 15px; }
+.keepsake #dua {
+  width: min(100% - 28px, 610px);
+  margin-top: clamp(62px, 9vw, 97px);
+  padding: clamp(85px, 12vw, 116px) clamp(23px, 6vw, 49px) 42px;
+  border-radius: 50% 50% 5px 5px / 115px 115px 5px 5px;
+  border: 1px solid #b69a5b;
+  outline: 1px solid #cbb482a8;
+  outline-offset: 5px;
+  box-shadow: 0 12px 30px #69563818, inset 0 0 0 6px #fbf3dd;
+  background: radial-gradient(ellipse at 50% 30%, #fffefa, #f5ecd4);
+}
 .keepsake #dua p { margin: 16px auto; }
 .keepsake [lang=ar] { font: 400 clamp(26px, 5.2vw, 35px)/1.85 Amiri, serif; }
 .keepsake small, .keepsake label, .keepsake [role=status]:not(.sr-only) {
@@ -311,6 +458,17 @@ html.opening-locked, html.opening-locked body { overflow: hidden; }
 .keepsake details > small { margin-top: 12px; }
 .keepsake article { padding: 14px 0; border-top: 1px solid #ac8c5248; }
 .keepsake footer h2 { font-size: clamp(38px, 11vw, 64px); margin: 15px 0; }
+.keepsake #closing::before {
+  content: "";
+  position: absolute;
+  width: 100vw;
+  height: 100%;
+  inset: 0 auto auto 50%;
+  translate: -50%;
+  background: radial-gradient(ellipse closest-side, #fff8de, transparent);
+  z-index: -1;
+}
+.keepsake #closing { position: relative; isolation: isolate; }
 .keepsake .notice:not(:empty) {
   display: block;
   background: var(--pine);
@@ -327,9 +485,61 @@ html.opening-locked, html.opening-locked body { overflow: hidden; }
   pointer-events: none;
 }
 @keyframes date-in {
-  from { opacity: 0; transform: translateY(5px); }
+  from { opacity: 0; transform: perspective(600px) rotateX(-24deg) scale(.78); }
+  60% { transform: perspective(600px) rotateX(6deg) scale(1.07); }
   to { opacity: 1; transform: none; }
 }
+@keyframes fold-open {
+  from { opacity: 0; transform: perspective(900px) rotateX(-78deg); }
+  76% { transform: perspective(900px) rotateX(4deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fall { to { transform: rotateX(-90deg); filter: brightness(.58); } }
+@keyframes land { from { transform: rotateX(90deg); filter: brightness(1.35); } }
+@keyframes bloom { from { opacity: 0; transform: scaleX(.2); } }
+@keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes illuminate {
+  0%, 58% { opacity: 0; scale: .15; rotate: -10deg; }
+  77% { opacity: 1; scale: 1.15; }
+  100% { opacity: 0; scale: .35; rotate: 50deg; }
+}
+@keyframes sheen { 0%, 30% { transform: translateX(-110%); } 85%, 100% { transform: translateX(110%); } }
+@keyframes line-in { from { transform: scaleY(0); } }
+@keyframes photo-light { to { background-position: 0% 0; } }
+@keyframes lift {
+  from { opacity: 0; transform: perspective(1100px) translate3d(0, 37px, -70px) rotateX(13deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes coin {
+  from { opacity: 0; transform: perspective(800px) rotateY(-103deg) scale(.73); }
+  70% { transform: perspective(800px) rotateY(17deg) scale(1.05); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .keepsake .folded:not(:focus-within) { opacity: 0; }
+  .keepsake .unfolded { animation: lift .85s cubic-bezier(.16,.68,.21,1) both; }
+  .keepsake .unfolded .crest { animation: coin .92s .12s ease-out both; }
+  .keepsake .unfolded .flourish { animation: bloom .96s .15s ease both; }
+  .keepsake .unfolded .wedding-bands i { animation: illuminate 3.6s infinite both; }
+  .keepsake .unfolded .letter { animation: lift .78s .2s ease-out both; }
+  .keepsake .unfolded .heart-glitter rect { animation: sheen 3.8s ease infinite; }
+  .keepsake .heart:active .heart-glitter { opacity: 0; }
+  .keepsake .revealed .heart-trace { animation: trace 1.5s ease both; }
+  .keepsake #save-the-date.unfolded h2 { animation: lift .64s ease-out both; }
+  .keepsake .unfolded .wedding-photo::after { animation: photo-light 2s .16s ease both; }
+  .keepsake #events.unfolded li::after { animation: line-in .8s .35s ease both; }
+  .keepsake #events.unfolded li:last-child { animation: lift .6s .52s ease both; }
+  .keepsake #venue.unfolded address { animation: lift .74s .18s ease both; }
+  .keepsake #dua.unfolded p { animation: lift .8s .18s ease both; }
+  .keepsake #dua.unfolded p + p { animation-delay: .32s; }
+  .keepsake #dua.unfolded p + p + p { animation-delay: .46s; }
+  .keepsake #rsvp.unfolded form {
+    transform-origin: top;
+    animation: fold-open .83s .08s ease-out both;
+  }
+  .keepsake #closing.unfolded h2 { animation: date-in 1s .16s ease both; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .keepsake * { transition: none !important; animation: none !important; }
+  .keepsake *, .keepsake *::before, .keepsake *::after { transition: none !important; animation: none !important; }
+  .keepsake .flip .falling { display: none; }
 }
