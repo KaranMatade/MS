@@ -1,0 +1,29 @@
+node_modules/
+/dist/
+.vite/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Local project tools and separate hosting checkout
+/.swarm/
+/.ruflo/
+/.claude-flow/
+/*.db*
+/sites/
+
+# Older standalone project and local exports
+/Dawat-e-Nikah-Website/
+/previews/
+/Miraj-Shahnaz*.html
+/Miraj-Shahnaz*.zip
+/Miraj-Shahnaz*.jpg
+/Miraj-Shahnaz*.mp4
+/Miraj-Shahnaz*.png
+
+# Older artwork is kept in public/assets, not duplicated in the static site.
+/assets/*.jpg
+/assets/*.png
